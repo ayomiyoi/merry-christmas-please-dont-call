@@ -1,0 +1,271 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Merry Christmas, Please Don't Call — Bleachers. An interactive music video experience."
+    />
+    <title>Merry Christmas, Please Don't Call — Bleachers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Syne:wght@700;800&family=Fraunces:ital,opsz,wght@1,9..144,700&family=Space+Mono:ital,wght@0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=24" />
+  </head>
+  <body>
+    <!-- Film Strip Background -->
+    <div class="film-strip-scene" id="film-strip-scene">
+      <!-- Slanted Up Strip -->
+      <div class="film-strip-container slanted-up">
+        <div class="film-track" id="film-track-slanted-up"></div>
+      </div>
+      <!-- Slanted Down Strip -->
+      <div class="film-strip-container slanted-down">
+        <div class="film-track" id="film-track-slanted-down"></div>
+      </div>
+      <!-- Horizontal Strip -->
+      <div class="film-strip-container horizontal">
+        <div class="film-track" id="film-track-horizontal"></div>
+      </div>
+    </div>
+    <div class="cinematic-vignette"></div>
+    <div class="cinematic-grain"></div>
+
+    <!-- Ambient Decoration Layer: scrapbook + music poster aesthetic -->
+    <div class="deco-layer" aria-hidden="true">
+      <!-- Blurred artwork backdrop (crossfades with the active scene) -->
+      <div class="deco-backdrop">
+        <img class="deco-bg deco-bg-a front" src="photos/0.jpg" alt="" />
+        <img class="deco-bg deco-bg-b" src="photos/0.jpg" alt="" />
+        <div class="deco-backdrop-overlay"></div>
+        <div class="deco-ambient-glow"></div>
+      </div>
+
+      <!-- Tiny stars / sparkles / dots -->
+      <div class="deco-starfield">
+        <span class="deco-star star-1">✦</span>
+        <span class="deco-star star-2">✧</span>
+        <span class="deco-star star-3">·</span>
+        <span class="deco-star star-4">✦</span>
+        <span class="deco-star star-5">·</span>
+        <span class="deco-star star-6">✦</span>
+        <span class="deco-star star-7">✧</span>
+        <span class="deco-star star-8">✦</span>
+        <span class="deco-star star-9">·</span>
+        <span class="deco-star star-10">✦</span>
+      </div>
+
+      <!-- LEFT SIDE DECORATION -->
+      <div class="deco-left">
+        <!-- Small Artwork - mini version of active artwork -->
+        <figure class="deco-photo deco-photo--small">
+          <img src="photos/0.jpg" alt="" />
+        </figure>
+
+        <!-- Cropped Artwork - detail fragment -->
+        <figure class="deco-photo deco-photo--crop">
+          <img src="photos/0.jpg" alt="" />
+        </figure>
+
+        <!-- Editorial Text - artist/title as poster typography -->
+        <div class="deco-editorial deco-editorial--left">
+          <span class="deco-kicker">Bleachers</span>
+          <span class="deco-title"
+            >Merry Christmas,<br />Please Don't Call</span
+          >
+        </div>
+
+        <!-- Tiny Decoration - small accents -->
+        <div class="deco-tiny deco-tiny--1">✦</div>
+        <div class="deco-tiny deco-tiny--2">·</div>
+        <div class="deco-tiny deco-tiny--3">—</div>
+      </div>
+
+      <!-- RIGHT SIDE DECORATION -->
+      <div class="deco-right">
+        <!-- Polaroid Photo -->
+        <figure class="deco-photo deco-photo--polaroid">
+          <img src="photos/0.jpg" alt="" />
+          <figcaption>please don't call ♪</figcaption>
+          <span class="deco-tape deco-tape--top"></span>
+          <span class="deco-tape deco-tape--bot"></span>
+        </figure>
+
+        <!-- Secondary Image - variation/crop of artwork -->
+        <figure class="deco-photo deco-photo--secondary">
+          <img src="photos/0.jpg" alt="" />
+        </figure>
+
+        <!-- Lyric Fragment -->
+        <div class="deco-lyric-frag"></div>
+
+        <!-- Decorative Line / Symbol -->
+        <div class="deco-line deco-line--right"></div>
+        <div class="deco-sticker deco-sticker--vinyl"><span>♫</span></div>
+      </div>
+
+      <!-- Hanging frame (extra edge piece) -->
+      <figure class="deco-photo deco-photo--hang">
+        <span class="deco-string"></span>
+        <img src="photos/0.jpg" alt="" />
+      </figure>
+    </div>
+
+    <!-- Infinite Canvas: virtual camera pans over all scenes -->
+    <div id="infinite-viewport">
+      <div id="infinite-camera">
+        <div id="infinite-canvas"></div>
+      </div>
+    </div>
+
+    <!-- Start Overlay -->
+    <div class="start-overlay" id="start-overlay">
+      <div class="player-card">
+        <!-- Album Artwork -->
+        <div class="album-art-wrapper">
+          <img
+            class="album-art"
+            src="photos/0.jpg"
+            alt="Merry Christmas, Please Don't Call — Bleachers Album Art"
+          />
+        </div>
+
+        <!-- Song Info + Progress + Controls + Volume -->
+        <div class="player-body">
+          <!-- Song Information -->
+          <div class="track-info">
+            <h1 class="track-title">Merry Christmas, Please Don't Call</h1>
+            <p class="track-artist">Bleachers</p>
+          </div>
+
+          <!-- Progress Section -->
+          <div class="card-progress-section">
+            <div class="card-time-row">
+              <span class="card-time" id="card-time-current">0:00</span>
+              <span class="card-time" id="card-time-total">0:00</span>
+            </div>
+            <div class="card-progress-track" id="card-progress-track">
+              <div
+                class="card-progress-fill"
+                id="card-progress-fill"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Playback Controls -->
+          <div class="card-controls-row">
+            <!-- Previous -->
+            <button
+              class="card-control-btn"
+              id="prev-btn"
+              aria-label="Rewind 5 seconds"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M18.6 5.6 10.2 12l8.4 6.4V5.6Z" />
+                <rect x="5" y="5" width="2.1" height="14" rx="1.05" />
+              </svg>
+            </button>
+            <!-- Play / Pause -->
+            <button
+              class="card-play-btn"
+              id="start-btn"
+              aria-label="Play Merry Christmas, Please Don't Call"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <polygon points="8 5 19 12 8 19 8 5" />
+              </svg>
+            </button>
+            <!-- Next -->
+            <button
+              class="card-control-btn"
+              id="next-btn"
+              aria-label="Forward 5 seconds"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M5.4 5.6 13.8 12l-8.4 6.4V5.6Z" />
+                <rect x="16.9" y="5" width="2.1" height="14" rx="1.05" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Volume Section -->
+          <div class="card-volume-section">
+            <svg
+              class="volume-icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            </svg>
+            <div class="card-volume-track" id="card-volume-track">
+              <div
+                class="card-volume-fill"
+                id="card-volume-fill"
+                style="width: 100%"
+              ></div>
+            </div>
+            <svg
+              class="volume-icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Indicator -->
+    <div class="pause-indicator" id="pause-indicator">
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <polygon points="8 5 19 12 8 19 8 5" />
+      </svg>
+    </div>
+
+    <!-- Editorial deck caption — decorative only -->
+    <div class="editorial-mark" aria-hidden="true">
+      <span class="em-kicker">Bleachers</span>
+      <span class="em-title">Merry Christmas, Please Don't Call</span>
+      <span class="em-dot">✦</span>
+    </div>
+
+    <audio id="audio-player" preload="auto" src="merry-cristmas.mp3"></audio>
+    <script src="lyrics_data.js"></script>
+    <script src="app.js?v=27"></script>
+  </body>
+</html>
